@@ -1,0 +1,118 @@
+{% extends 'base.html' %} {% block title %}Dashboard - Recipe Book{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col">
+    <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+    <p >
+      Welcome back, {{ user.first_name|default:user.username }}!
+    </p>
+  </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+  <div class="col-md-4 mb-3">
+    <div class="card stat-card h-100">
+      <div class="card-body text-center">
+        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+        <h3>{{ total_users }}</h3>
+        <p >Total Users</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card stat-card h-100">
+      <div class="card-body text-center">
+        <i class="fas fa-book fa-3x text-success mb-3"></i>
+        <h3>{{ total_recipes }}</h3>
+        <p >Total Recipes</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card stat-card h-100">
+      <div class="card-body text-center">
+        <i class="fas fa-utensils fa-3x text-warning mb-3"></i>
+        <h3>{{ user_recipes }}</h3>
+        <p >My Recipes</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Recipes -->
+<div class="row">
+  <div class="col">
+    <h3><i class="fas fa-clock"></i> Recent Recipes</h3>
+
+    <!-- Combined Search Form -->
+    <form method="get" class="row g-2 mb-4">
+      <div class="col-md-5">
+        <input
+          type="text"
+          name="recipe_name_q"
+          class="form-control"
+          placeholder="Search by recipe name..."
+          value="{{ recipe_name_q }}"
+        />
+      </div>
+      <div class="col-md-5">
+        <input
+          type="text"
+          name="username_q"
+          class="form-control"
+          placeholder="Search by author username..."
+          value="{{ username_q }}"
+        />
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-primary w-100">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+    </form>
+
+    {% if recent_recipes %}
+    <div class="row">
+      {% for recipe in recent_recipes %}
+      <div class="col-md-6 col-lg-4 mb-3">
+        <div class="card recipe-card h-100">
+          {% if recipe.image %}
+          <img
+            src="{{ recipe.image.url }}"
+            class="card-img-top recipe-image"
+            alt="{{ recipe.name }}"
+          />
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ recipe.name }}</h5>
+            <p class=" small">
+              <i class="fas fa-user"></i>
+              {{ recipe.author.first_name|default:recipe.author.username }}
+              <br />
+              <i class="fas fa-clock"></i> {{ recipe.prep_time }} min
+              <i class="fas fa-users"></i> {{ recipe.servings }} servings
+            </p>
+            <a
+              href="{% url 'recipe_detail' recipe.pk %}"
+              class="btn btn-primary btn-sm"
+            >
+              View Recipe
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <i class="fas fa-utensils fa-4x  mb-3"></i>
+      <p >
+        No recipes found.
+        <a href="{% url 'add_recipe' %}">Add your first recipe!</a>
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

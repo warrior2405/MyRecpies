@@ -1,0 +1,155 @@
+:root {
+  --primary-color: #0d6efd;
+  --secondary-color: #6c757d;
+  --success-color: #198754;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --info-color: #0dcaf0;
+  --light-color: #f8f9fa;
+  --dark-color: #212529;
+}
+
+[data-theme="dark"] {
+  --bs-body-bg: #121212;
+  --bs-body-color: #ffffff;
+  --bs-card-bg: #1e1e1e;
+  --bs-border-color: #333;
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+[data-theme="dark"] .card {
+  background-color: var(--bs-card-bg);
+  border-color: var(--bs-border-color);
+}
+
+/* Enhanced input field styling for dark theme */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="email"],
+[data-theme="dark"] input[type="password"],
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] input[type="tel"],
+[data-theme="dark"] input[type="url"],
+[data-theme="dark"] input[type="search"],
+[data-theme="dark"] input[type="date"],
+[data-theme="dark"] input[type="time"],
+[data-theme="dark"] input[type="datetime-local"],
+[data-theme="dark"] textarea {
+  background-color: #2d2d2d;
+  border-color: var(--bs-border-color);
+  color: var(--bs-body-color);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus,
+[data-theme="dark"] input[type="text"]:focus,
+[data-theme="dark"] input[type="email"]:focus,
+[data-theme="dark"] input[type="password"]:focus,
+[data-theme="dark"] input[type="number"]:focus,
+[data-theme="dark"] input[type="tel"]:focus,
+[data-theme="dark"] input[type="url"]:focus,
+[data-theme="dark"] input[type="search"]:focus,
+[data-theme="dark"] input[type="date"]:focus,
+[data-theme="dark"] input[type="time"]:focus,
+[data-theme="dark"] input[type="datetime-local"]:focus,
+[data-theme="dark"] textarea:focus {
+  background-color: #2d2d2d;
+  border-color: var(--primary-color);
+  color: var(--bs-body-color);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Placeholder text styling for dark theme */
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Disabled input styling for dark theme */
+[data-theme="dark"] .form-control:disabled,
+[data-theme="dark"] input:disabled,
+[data-theme="dark"] textarea:disabled {
+  background-color: #1a1a1a;
+  border-color: #2d2d2d;
+  color: #6c757d;
+}
+
+/* Input group styling for dark theme */
+[data-theme="dark"] .input-group-text {
+  background-color: #2d2d2d;
+  border-color: var(--bs-border-color);
+  color: var(--bs-body-color);
+}
+
+/* Form check (checkbox/radio) styling for dark theme */
+[data-theme="dark"] .form-check-input {
+  background-color: #2d2d2d;
+  border-color: var(--bs-border-color);
+}
+
+[data-theme="dark"] .form-check-input:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .form-check-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Form range (slider) styling for dark theme */
+[data-theme="dark"] .form-range {
+  background-color: transparent;
+}
+
+[data-theme="dark"] .form-range::-webkit-slider-track {
+  background-color: #495057;
+}
+
+[data-theme="dark"] .form-range::-webkit-slider-thumb {
+  background-color: var(--primary-color);
+}
+
+[data-theme="dark"] .form-range::-moz-range-track {
+  background-color: #495057;
+}
+
+[data-theme="dark"] .form-range::-moz-range-thumb {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.recipe-card {
+  transition: transform 0.2s;
+}
+
+.recipe-card:hover {
+  transform: translateY(-2px);
+}
+
+.recipe-image {
+  height: 200px;
+  object-fit: cover;
+}
+
+.stat-card {
+  border-left: 4px solid var(--primary-color);
+}
+
+.auth-container {
+  max-width: 400px;
+  margin: 5rem auto;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+}
